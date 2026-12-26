@@ -195,4 +195,11 @@ run. `partial` is correct: the criterion fails, the metric code is our own, and 
 
 ## Test of this branch (2026-12-26)
 
-To be added after the test from a fresh clone.
+On the computer of the replication (RTX 3090), containers with 3 CPUs and 24 GB.
+
+- **Build** from a fresh clone (without Git LFS files) and without cache: works, 7.1 GB. The embedding file has the right content.
+- **Evaluation** of the 24 saved predictions (`REUSE=1`): all rows as in the first replication, and the demo ends with `FAIL` (d1.10 and RMSE not met).
+- **New inference** on three sequences (`test/0826_0001`, `test/0827_table_with_robot_0015`, `parametric_train/test/8`): the predictions are bit by bit the same as those of the first replication. The demo ends with
+  "sample, no verdict", as it should with other than the 12 sequences.
+- `docker/fetch_data.sh` was run with all 28 parametric sequences and files already present; the 16 new sequences had been downloaded from the same addresses. The complete download was not repeated.
+- Changes since the first replication: the demo prints each limit, gives no verdict for a sample, and has the row "0.3-5 m" (not part of the criterion); the embedding file no longer needs Git LFS.
