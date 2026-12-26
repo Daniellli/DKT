@@ -1,0 +1,2 @@
+# 25 kB, kept as a normal file: no Git LFS object is needed for the Docker files.
+prompt_embedding.safetensors -filter -diff -merge -text
